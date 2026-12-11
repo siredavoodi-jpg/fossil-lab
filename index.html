@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برگی از تاریخ زمین</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#1b1712;--paper:#fffdf6;--sky:#3d7fb8;--sun:#ffd23f;--clay:#d9772b;--leaf:#2f8f4e;--muted:#5c5348;
+--display:"Lalezar","Vazirmatn",Tahoma,sans-serif;--body:"Vazirmatn",Tahoma,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font-family:var(--body);line-height:1.7;
+background-image:radial-gradient(rgba(255,255,255,.14) 1.4px,transparent 1.6px);background-size:14px 14px;
+display:flex;flex-direction:column;align-items:center;padding:28px 16px}
+header{text-align:center;max-width:720px;margin-bottom:24px}
+header span{display:inline-block;background:var(--clay);color:#fff;border:3px solid var(--ink);padding:2px 14px;border-radius:8px;font-weight:800;transform:rotate(-2deg);margin-bottom:10px}
+h1{font-family:var(--display);font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.2;margin:0;color:var(--paper);text-shadow:3px 3px 0 var(--ink)}
+header p{margin:10px 0 0;color:var(--paper);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;width:100%;max-width:760px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);padding:20px}
+a.card:hover,a.card:focus-visible{transform:translate(3px,3px);box-shadow:5px 5px 0 var(--ink);outline:none}
+a.card:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.step{align-self:flex-start;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:0 12px;font-weight:800;font-size:.85rem}
+.card h2{font-family:var(--display);font-size:1.7rem;margin:0;line-height:1.3}
+.card p{margin:0;color:var(--muted)}
+.go{margin-top:auto;align-self:flex-start;background:var(--leaf);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:4px 16px;font-weight:800}
+footer{margin-top:28px;color:var(--paper);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <span>علوم پنجم، درس ۴</span>
+  <h1>برگی از تاریخ زمین</h1>
+  <p>اول آزمایش کن که فسیل چطور ساخته می‌شود، بعد برو کاوش و فسیل‌ها را پیدا کن.</p>
+</header>
+<main class="grid">
+  <a class="card" href="Sediment-Lab.html">
+    <span class="step">قدم اول</span>
+    <h2>آزمایشگاه رسوب و فسیل</h2>
+    <p>رودخانه رسوب می‌آورد، لایه‌ها ساخته می‌شوند، جانداران فسیل می‌شوند و زمین بالا می‌آید.</p>
+    <span class="go">شروع آزمایش ←</span>
+  </a>
+  <a class="card" href="Fossil-Detective.html">
+    <span class="step">قدم دوم</span>
+    <h2>کارآگاه فسیل</h2>
+    <p>خاک را کنار بزن، فسیل‌ها را پیدا کن و حدس بزن هر لایه زمانی دریا بوده، جنگل یا سرزمین دایناسورها.</p>
+    <span class="go">شروع کاوش ←</span>
+  </a>
+</main>
+<footer>این صفحه روی موبایل، تبلت و کامپیوتر کار می‌کند.</footer>
+</body>
+</html>
