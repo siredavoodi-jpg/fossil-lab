@@ -1,6 +1,10 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>کارآگاه فسیل</title>
 <meta name="claude:search" content="بازی آموزشی کاوش فسیل برای علوم پنجم دبستان، درس برگی از تاریخ زمین. بچه‌ها با برس یا قلم و چکش خاک یک صخره‌ی سه‌لایه را کنار می‌زنند، فسیل‌ها را پیدا می‌کنند، از روی سرنخ‌ها محیط گذشته‌ی هر لایه (دریا، جنگل یا سرزمین دایناسورها) را حدس می‌زنند و داستان آن محل را از پایین به بالا می‌خوانند. سه محل کاوش و امتیاز ستاره‌ای دارد.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
@@ -74,7 +78,10 @@ h2.site{font-family:var(--display);font-size:1.45rem;margin:0;line-height:1.3}
 .story div::before{content:"▲ ";color:var(--clay)}
 .story div:first-child::before{content:"● "}
 @media (prefers-reduced-motion:reduce){.spark,.lay.ask,.envq .opts button.wrong{animation:none}}
+@media (max-width:600px){.tool small{display:none}.tool{flex:1 1 30%;justify-content:center;padding:6px 8px}.brand small{display:block;margin:0}}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="brand">کارآگاه فسیل <small>بازی کاوش · علوم پنجم، درس ۴</small></div>
@@ -314,3 +321,6 @@ const sites=document.getElementById('sites');SITES.forEach((s,i)=>{const b=docum
 build(0);
 })();
 </script>
+
+</body>
+</html>

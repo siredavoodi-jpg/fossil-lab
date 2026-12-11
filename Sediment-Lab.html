@@ -1,6 +1,10 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آزمایشگاه رسوب و فسیل</title>
 <meta name="claude:search" content="شبیه‌ساز تعاملی رسوب‌گذاری و تشکیل فسیل برای علوم پنجم دبستان، درس برگی از تاریخ زمین. رودخانه ماسه، گل و ریگ را به دریا می‌برد و لایه‌های رسوبی جلوی چشم ساخته می‌شوند. می‌توان ماهی، صدف یا برگ انداخت، با گذر زمان آن را فسیل کرد و با بالا آمدن زمین صدف دریایی را روی کوه دید. چهار مأموریت و دفترچه‌ی رویدادها دارد.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
@@ -51,7 +55,10 @@ body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--body);dir
 .info{font-size:.92em}
 .info b{font-weight:800}
 @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+@media (max-width:600px){.brand small{display:block;margin:0}.status{font-size:.75em}}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="brand">آزمایشگاه رسوب و فسیل <small>شبیه‌ساز · علوم پنجم، درس ۴</small></div>
@@ -261,3 +268,6 @@ function curOff(){if(!uplift)return 0;let a=0;for(let i=0;i<NC;i++)a+=colH(i);a/
 reset();requestAnimationFrame(loop);
 })();
 </script>
+
+</body>
+</html>
