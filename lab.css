@@ -1,0 +1,19 @@
+:root{--ink:#1b1712;--paper:#fffdf6;--sky:#3d7fb8;--sun:#ffd23f;--clay:#d9772b;--leaf:#2f8f4e;--red:#c8553d;--muted:#5c5348;--display:"Lalezar","Vazirmatn",Tahoma,sans-serif;--body:"Vazirmatn",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--body);line-height:1.7;background-image:radial-gradient(rgba(255,255,255,.14) 1.4px,transparent 1.6px);background-size:14px 14px}
+.top{background:var(--ink);color:var(--paper);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1.5rem}.brand small{font-family:var(--body);font-size:.75rem;opacity:.75;margin-inline-start:8px}
+.top a{color:var(--sun);margin-inline-start:auto;font-weight:800;text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.card h2{font-family:var(--display);font-size:1.3rem;margin:0 0 6px}
+.say{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:center}
+.say img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--ink);background:#fff}
+.say p{margin:0}.who{font-weight:800;font-size:.8em;color:var(--muted);display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btn{font:800 1rem var(--body);border:2.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:6px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.on{background:var(--sun)}.btn.ok{background:#bfe6c9}.btn.bad{background:#f6d2c9}.btn.go{background:var(--leaf);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+svg.stage{width:100%;height:auto;display:block;background:#f3e3bd;border:3px solid var(--ink);border-radius:10px}
+.score{font-weight:800}

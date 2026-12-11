@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قدیمی‌تر یا جدیدتر؟</title>
+<meta name="claude:search" content="بازی تعاملی علوم پنجم درباره‌ی ترتیب لایه‌های زمین و سن نسبی فسیل‌ها. نمودار چهار لایه با فسیل‌های مختلف نشان داده می‌شود و بچه‌ها باید بگویند کدام فسیل قدیمی‌تر است. استاد خانم طاهری و علیرضا راهنما هستند. شبیه معمای لایه‌های رسوبی.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="lab.css"><style>svg text{font-family:inherit}</style></head><body>
+<header class="top"><div class="brand">قدیمی‌تر یا جدیدتر؟ <small>علوم پنجم، درس ۴</small></div><a href="index.html">← صفحه‌ی اصلی</a></header>
+<div class="wrap">
+<div class="card say"><img id="sayImg" alt=""><div><span class="who" id="sayWho"></span><p id="sayText"></p></div></div>
+<div class="card" id="main"><svg class="stage" id="st" viewBox="0 0 600 260" aria-label="چهار لایه‌ی زمین با فسیل"></svg>
+<h2 id="q"></h2><div class="row" id="ch"></div><button class="btn" id="nx" hidden>سؤال بعدی ←</button><p class="score" id="sc"></p></div>
+<div class="card" id="final" hidden></div></div>
+<script src="avatars.js"></script><script src="lab.js"></script><script>const L=[['🐚','صدف','#c99a5b'],['🌿','برگ','#a5694a'],['🦴','استخوان','#8a8f8c'],['🐟','ماهی','#b0603f']];
+let i=0,sc=0,n=5,order,cur,done;
+function draw(){let h='';order.forEach((f,k)=>{h+='<rect x="20" y="'+(10+k*60)+'" width="560" height="58" fill="'+f[2]+'" stroke="#1b1712" stroke-width="3"/><text x="300" y="'+(50+k*60)+'" font-size="34" text-anchor="middle">'+f[0]+'</text><text x="560" y="'+(44+k*60)+'" font-size="14" text-anchor="end" fill="#fff">'+f[1]+'</text>'});$('#st').innerHTML=h}
+function show(){done=false;order=shuffle(L);draw();const p=shuffle([0,1,2,3]).slice(0,2);let a=order.indexOf(order.find(x=>x===L[p[0]])),b=order.indexOf(order.find(x=>x===L[p[1]]));cur={a:L[p[0]],b:L[p[1]],old:a>b?L[p[0]]:L[p[1]]};
+$('#q').textContent='کدام فسیل قدیمی‌تر است؟ ('+(i+1)+' از '+n+')';const e=$('#ch');e.innerHTML='';[cur.a,cur.b].forEach(f=>{const x=document.createElement('button');x.className='btn';x.textContent=f[0]+' '+f[1];x.onclick=()=>pick(x,f);e.appendChild(x)});$('#nx').hidden=true;
+say('kid','لایه‌های زمین یکی‌یکی روی هم نشسته‌اند. بالا و پایین را نگاه کن!')}
+function pick(x,f){if(done)return;done=true;const ok=f===cur.old;if(ok)sc++;x.classList.add(ok?'ok':'bad');
+say('doc',(ok?'آفرین! ':'نه، ')+'لایه‌ی پایین‌تر زودتر ساخته شده، پس فسیل‌های آن قدیمی‌ترند. فسیل بالایی جدیدتر است.');$('#sc').textContent='امتیاز: '+sc;$('#nx').hidden=false;$('#nx').textContent=i==n-1?'پایان':'سؤال بعدی ←'}
+$('#nx').onclick=()=>{if(++i<n)return show();$('#main').hidden=true;const f=$('#final');f.hidden=false;f.innerHTML='<h2>آزمایش تمام شد!</h2><p>تو '+sc+' سؤال از '+n+' را درست جواب دادی.</p><button class="btn go" onclick="location.reload()">دوباره</button>';say('doc','قانون را به یاد بسپار: لایه‌ی پایین‌تر قدیمی‌تر است.')};
+show();</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قسمت‌های ماندگار</title>
+<meta name="claude:search" content="بازی تعاملی علوم پنجم درباره‌ی این‌که کدام قسمت‌های جانور بهتر فسیل می‌شوند. چند جانور مثل ماهی، دایناسور، صدف و حشره نشان داده می‌شود و بچه‌ها قسمت‌های سخت مثل دندان، استخوان و صدف را انتخاب می‌کنند. استاد خانم طاهری و علیرضا راهنما هستند.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="lab.css"><style>.parts .btn{font-size:1.05rem}</style></head><body>
+<header class="top"><div class="brand">قسمت‌های ماندگار <small>علوم پنجم، درس ۴</small></div><a href="index.html">← صفحه‌ی اصلی</a></header>
+<div class="wrap">
+<div class="card say"><img id="sayImg" alt=""><div><span class="who" id="sayWho"></span><p id="sayText"></p></div></div>
+<div class="card" id="main"><h2 id="an"></h2><p>روی قسمت‌هایی بزن که فکر می‌کنی بعد از میلیون‌ها سال در فسیل می‌مانند.</p><div class="row parts" id="ps"></div>
+<div class="row"><button class="btn go" id="chk">بررسی</button><button class="btn" id="nx" hidden>جانور بعدی ←</button></div><p class="score" id="sc"></p></div>
+<div class="card" id="final" hidden></div></div>
+<script src="avatars.js"></script><script src="lab.js"></script><script>const D=[
+{n:'ماهی',p:[['استخوان‌ها 🦴',1],['دندان‌ها 🦷',1],['گوشت و ماهیچه 🥩',0],['چشم‌های نرم 👁️',0]]},
+{n:'دایناسور',p:[['استخوان‌ها 🦴',1],['دندان‌های تیز 🦷',1],['پوست نرم',0],['اندام‌های درونی',0]]},
+{n:'صدف‌دار دریایی',p:[['پوسته‌ی سخت 🐚',1],['بدن نرم داخل پوسته',0],['لایه‌ی لزج',0]]},
+{n:'حشره',p:[['بال‌های نازک',0],['بدن نرم',0],['حشره در کهربا (شیره‌ی سفت درخت) 🟠',1]]},
+{n:'کوسه',p:[['دندان‌ها 🦷',1],['غضروف نرم',0],['پوست',0],['باله‌ی نرم',0]]}];
+let i=0,sc=0,sel,done;
+function show(){done=false;sel=new Set();const d=D[i];$('#an').textContent='جانور: '+d.n;const e=$('#ps');e.innerHTML='';
+shuffle(d.p.map((x,k)=>k)).forEach(k=>{const b=document.createElement('button');b.className='btn';b.textContent=d.p[k][0];b.onclick=()=>{if(done)return;sel.has(k)?(sel.delete(k),b.classList.remove('on')):(sel.add(k),b.classList.add('on'))};b.dataset.k=k;e.appendChild(b)});
+$('#chk').hidden=false;$('#nx').hidden=true;say('kid','قسمت‌های بدن این جانور را ببین. کدام‌ها سخت‌اند؟')}
+$('#chk').onclick=()=>{const d=D[i];done=true;let ok=true;[...$('#ps').children].forEach(b=>{const k=+b.dataset.k,h=d.p[k][1],s=sel.has(k);if(h)b.classList.add('ok');if(h!=s){ok=false;if(s)b.classList.add('bad')}});
+if(ok)sc++;say('doc',(ok?'آفرین! ':'کمی اشتباه شد. ')+'قسمت‌های سخت مثل دندان، استخوان و صدف بهتر فسیل می‌شوند. قسمت‌های نرم معمولاً می‌پوسند و از بین می‌روند.');
+$('#sc').textContent='امتیاز: '+sc;$('#chk').hidden=true;$('#nx').hidden=false;$('#nx').textContent=i==D.length-1?'پایان':'جانور بعدی ←'};
+$('#nx').onclick=()=>{if(++i<D.length)return show();$('#main').hidden=true;const f=$('#final');f.hidden=false;f.innerHTML='<h2>آزمایش تمام شد!</h2><p>تو '+sc+' جانور از '+D.length+' را کامل درست جواب دادی.</p><button class="btn go" onclick="location.reload()">دوباره</button>';say('doc','برای همین پیدا کردن فسیل حشره‌ها که بدن نرم دارند خیلی سخت‌تر از فسیل دندان و استخوان است.')};
+show();</script></body></html>

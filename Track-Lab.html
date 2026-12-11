@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایشگاه ردپا</title>
+<meta name="claude:search" content="بازی تعاملی ردپا برای علوم پنجم: بچه‌ها از اندازه و فاصله‌ی ردپاها حدس می‌زنند جانور کوچک بوده یا بزرگ و راه می‌رفته یا می‌دویده. شش مرحله دارد و استاد خانم طاهری و علیرضا راهنمایی می‌کنند. شبیه بازی حدس ردپا.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="lab.css"><style>.q{font-weight:800;margin:8px 0 2px}</style></head><body>
+<header class="top"><div class="brand">آزمایشگاه ردپا <small>علوم پنجم، درس ۴</small></div><a href="index.html">← صفحه‌ی اصلی</a></header>
+<div class="wrap">
+<div class="card say"><img id="sayImg" alt=""><div><span class="who" id="sayWho"></span><p id="sayText"></p></div></div>
+<div class="card" id="main"><h2 id="qn"></h2><svg class="stage" id="st" viewBox="0 0 600 180" aria-label="ردپاها روی گل"></svg>
+<p class="q">۱) جانور چه اندازه بوده؟</p><div class="row" id="g1"></div>
+<p class="q">۲) چطور حرکت می‌کرده؟</p><div class="row" id="g2"></div>
+<div class="row"><button class="btn go" id="chk">بررسی</button><button class="btn" id="nx" hidden>مرحله‌ی بعد ←</button></div><p class="score" id="sc"></p></div>
+<div class="card" id="final" hidden></div></div>
+<script src="avatars.js"></script><script src="lab.js"></script><script>const Q=[
+{s:10,d:60,a:'small',g:'walk',n:'ردپاهای ریز و نزدیک'},{s:10,d:150,a:'small',g:'run',n:'ردپاهای ریز و دور از هم'},
+{s:34,d:120,a:'big',g:'walk',n:'ردپاهای بزرگ و نزدیک'},{s:34,d:230,a:'big',g:'run',n:'ردپاهای بزرگ و خیلی دور از هم'},
+{s:20,d:90,a:'mid',g:'walk',n:'ردپاهای میانه'},{s:20,d:200,a:'mid',g:'run',n:'ردپاهای میانه و دور از هم'}];
+const A=[['small','کوچک'],['mid','متوسط'],['big','بزرگ']],G=[['walk','راه می‌رفت'],['run','می‌دوید']];
+let i=0,sc=0,p1,p2,done;
+function mk(id,arr,set){const e=$(id);e.innerHTML='';arr.forEach(([v,l])=>{const b=document.createElement('button');b.className='btn';b.textContent=l;b.onclick=()=>{if(done)return;[...e.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');set(v)};b.dataset.v=v;e.appendChild(b)})}
+function show(){done=false;p1=p2=null;const q=Q[i];$('#qn').textContent='مرحله‌ی '+(i+1)+' از '+Q.length;
+let h='<ellipse cx="300" cy="90" rx="290" ry="80" fill="#d8bd8a"/>',x=40,k=0;while(x<570){const y=90+(k%2?12:-12);h+='<g transform="translate('+x+','+y+')"><ellipse rx="'+q.s*.7+'" ry="'+q.s+'" fill="#8a6a3f"/>'+[-1,0,1].map(u=>'<circle cx="'+u*q.s*.5+'" cy="'+(-q.s*1.2)+'" r="'+q.s*.22+'" fill="#8a6a3f"/>').join('')+'</g>';x+=q.d;k++}
+$('#st').innerHTML=h;mk('#g1',A,v=>p1=v);mk('#g2',G,v=>p2=v);$('#chk').hidden=false;$('#nx').hidden=true;
+say('kid','این ردپاها را روی گل پیدا کردیم. فاصله‌ی ردپاها را هم نگاه کن!')}
+$('#chk').onclick=()=>{if(!p1||!p2){say('doc','اول هر دو سؤال را جواب بده.');return}const q=Q[i];done=true;
+document.querySelectorAll('#g1 .btn,#g2 .btn').forEach(b=>{const r=(b.parentNode.id==='g1'?q.a:q.g)===b.dataset.v;if(r)b.classList.add('ok');else if(b.classList.contains('on'))b.classList.add('bad')});
+const ok=p1===q.a&&p2===q.g;if(ok)sc++;
+say('doc',(ok?'آفرین! ':'نزدیک بود. ')+'هرچه ردپا بزرگ‌تر باشد جانور بزرگ‌تر است، و هرچه ردپاها از هم دورتر باشند جانور تندتر حرکت کرده و دویده است.');
+$('#sc').textContent='امتیاز: '+sc;$('#chk').hidden=true;$('#nx').hidden=false;$('#nx').textContent=i==Q.length-1?'پایان':'مرحله‌ی بعد ←'};
+$('#nx').onclick=()=>{if(++i<Q.length)return show();$('#main').hidden=true;const f=$('#final');f.hidden=false;f.innerHTML='<h2>آزمایش تمام شد!</h2><p>تو '+sc+' مرحله از '+Q.length+' را کامل درست حدس زدی.</p><button class="btn go" onclick="location.reload()">دوباره</button>';say('doc','ردپا هم نوعی فسیل است. با آن می‌فهمیم جانور چقدر بزرگ بوده و چطور حرکت می‌کرده.')};
+show();</script></body></html>
